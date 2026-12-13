@@ -21,6 +21,14 @@ gateway, key-manager, traffic-manager) share a single version. Versions follow t
 - `kubernetes.hostAliases` to all charts to add Pod `hostAliases` entries, e.g. to resolve the
   internal hostname to the pod itself.
 
+### Changed
+- `kubernetes.gatewayAPI.enabled` now defaults to `false` in the all-in-one, control-plane, gateway
+  and key-manager charts. The default render used to emit HTTPRoutes whose `parentRefs[0].name` was
+  empty, because `kubernetes.gatewayAPI.gatewayName` defaults to `""` and `name` is required by the
+  Gateway API schema, so those objects were rejected when applied. The deployment pattern value files
+  under `resources/` and `all-in-one/default_values.yaml` already set `enabled: true` together with a
+  `gatewayName`, so they render the same HTTPRoutes as before.
+
 ### Docs
 - Regenerated helm-docs for all charts.
 
